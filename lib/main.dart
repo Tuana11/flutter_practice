@@ -11,29 +11,38 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(title: const Text('Renk Değiştirici')),
-        body: const RenkSayfasi(),
+        appBar: AppBar(title: const Text('Hesap Makinesi')),
+        body: const HesapSayfasi(),
       ),
     );
   }
 }
 
-class RenkSayfasi extends StatefulWidget {
-  const RenkSayfasi({super.key});
+class HesapSayfasi extends StatefulWidget {
+  const HesapSayfasi({super.key});
 
   @override
-  State<RenkSayfasi> createState() => _RenkSayfasiState();
+  State<HesapSayfasi> createState() => _HesapSayfasiState();
 }
 
-class _RenkSayfasiState extends State<RenkSayfasi> {
+class _HesapSayfasiState extends State<HesapSayfasi> {
+  int _sayi = 0;
 
-  // BURAYA DEVAM ET:
-  List <Color> renkler = [Colors.red, Colors.blue, Colors.green, Colors.orange, Colors.purple];
-  int _index = 0;
-  void _renkDegistir() { 
+  void _artir(){
     setState(() {
-      _index = (_index + 1) % renkler.length;
-    }); }
+      _sayi++;
+    });
+  }
+  void _azalt(){
+    setState(() {
+      _sayi--;
+    });
+  }
+  void _sifirla(){
+    setState(() {
+      _sayi = 0;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,15 +50,24 @@ class _RenkSayfasiState extends State<RenkSayfasi> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            width: 200,
-            height: 200,
-            color: renkler[_index],
+          Text(
+            '$_sayi',
+            style: const TextStyle(fontSize: 48, fontWeight:FontWeight.bold),
           ),
-          const SizedBox(height: 24),
-          ElevatedButton(onPressed: _renkDegistir, child: const Text('Renk Değiştir'),),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ElevatedButton(onPressed: _artir, child: const Text('+1'),
+              ),
+              const SizedBox(width: 16),
+              ElevatedButton(onPressed: _azalt, child: const Text('-1'),
+              ),
+            ],
+          ),
+          TextButton(onPressed: _sifirla, child: const Text('Sıfırla'),
+          ),
         ],
-      ),
+      )
     );
   }
 }
